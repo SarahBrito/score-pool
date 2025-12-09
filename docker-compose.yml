@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: score_pool_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - score_pool_pgdata:/var/lib/postgresql/data
+
+volumes:
+  score_pool_pgdata:
